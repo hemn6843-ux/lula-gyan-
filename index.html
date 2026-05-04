@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hemn Ultra Next Level</title>
+
+<style>
+:root{
+  --bg:#0a0a0f;
+  --text:#fff;
+  --card:rgba(255,255,255,0.08);
+  --accent:#00f7ff;
+}
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:var(--bg);
+  color:var(--text);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* cinematic background image */
+.bg{
+  position:fixed;
+  inset:0;
+  background:url("https://i.ibb.co/9kGpcg4J/IMG-2624.jpg") center/cover no-repeat;
+  filter:blur(35px) brightness(0.35);
+  transform:scale(1.2);
+  z-index:-3;
+}
+
+/* animated gradient overlay */
+body::before{
+  content:"";
+  position:fixed;
+  inset:-50%;
+  background:conic-gradient(#ff00cc,#00f7ff,#ff6600,#00ff88,#ff00cc);
+  animation:spin 12s linear infinite;
+  filter:blur(120px);
+  opacity:0.25;
+  z-index:-2;
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+/* floating particles */
+.particle{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  opacity:0.4;
+  animation:float 8s infinite linear;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh) translateX(0);}
+  100%{transform:translateY(-10vh) translateX(50px);}
+}
+
+/* toggle */
+.toggle{
+  position:fixed;
+  top:15px;
+  left:15px;
+  padding:10px 14px;
+  border-radius:20px;
+  background:var(--card);
+  backdrop-filter:blur(12px);
+  cursor:pointer;
+}
+
+/* profile */
+.profile{
+  margin-top:70px;
+}
+
+.profile img{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--accent);
+  box-shadow:0 0 30px var(--accent);
+  transition:0.4s;
+}
+
+.profile img:hover{
+  transform:scale(1.08);
+}
+
+.name{
+  font-size:28px;
+  margin-top:10px;
+}
+
+/* glass cards */
+.stats{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:20px;
+}
+
+.stat{
+  padding:12px 16px;
+  background:var(--card);
+  backdrop-filter:blur(15px);
+  border-radius:14px;
+  min-width:90px;
+  transition:0.3s;
+}
+
+.stat:hover{
+  transform:translateY(-5px);
+}
+
+/* links */
+.link{
+  display:block;
+  margin:12px auto;
+  padding:14px;
+  width:260px;
+  border-radius:14px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+  color:white;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.link:hover{
+  transform:scale(1.07);
+  letter-spacing:1px;
+}
+
+.insta{background:linear-gradient(45deg,#ff00cc,#ff6600);}
+.whatsapp{background:linear-gradient(45deg,#00c853,#00e676);}
+.snap{background:linear-gradient(45deg,#fffc00,#ffd600); color:black;}
+
+/* like + views */
+.like,.views{
+  margin-top:15px;
+  font-size:18px;
+}
+
+/* footer */
+footer{
+  margin:25px;
+  opacity:0.6;
+}
+
+/* light mode */
+.light{
+  --bg:#ffffff;
+  --text:#000;
+  --card:rgba(0,0,0,0.08);
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="toggle" onclick="document.body.classList.toggle('light')">
+🌙 / ☀️
+</div>
+
+<div class="profile">
+  <img src="https://i.ibb.co/9kGpcg4J/IMG-2624.jpg">
+  <div class="name">Hemn Ali ✨</div>
+  <p>Dreamer • Creator • Developer 🚀</p>
+</div>
+
+<div class="stats">
+  <div class="stat">125+ Posts</div>
+  <div class="stat">5K Followers</div>
+  <div class="stat">20 Following</div>
+</div>
+
+<a class="link insta" href="#">📸 Instagram</a>
+<a class="link whatsapp" href="#">💬 WhatsApp</a>
+<a class="link snap" href="#">👻 Snapchat</a>
+
+<div class="like" onclick="like()">❤️ Like <span id="likeCount">0</span></div>
+<div class="views">👀 Views: <span id="viewCount">0</span></div>
+
+<footer>© Hemn Ultra Next Level 🔥</footer>
+
+<script>
+/* particles generator */
+for(let i=0;i<25;i++){
+  let p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(p);
+}
+
+/* views */
+let v=localStorage.getItem("views")||0;
+v++;
+localStorage.setItem("views",v);
+document.getElementById("viewCount").innerText=v;
+
+/* likes */
+let l=localStorage.getItem("likes")||0;
+document.getElementById("likeCount").innerText=l;
+
+function like(){
+  l++;
+  localStorage.setItem("likes",l);
+  document.getElementById("likeCount").innerText=l;
+}
+</script>
+
+</body>
+</html>
